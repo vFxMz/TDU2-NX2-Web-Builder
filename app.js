@@ -1,4 +1,4 @@
-import { BUTTONS, build, dropped, openDisc, openUpdate, Problem } from './game.js';
+import { build, dropped, openDisc, openUpdate, Problem } from './game.js';
 import { TEXT } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -99,23 +99,13 @@ $('update').addEventListener('change', (event) => {
   if (event.target.files.length) chooseUpdate(picked(event.target));
 });
 
-// Read before anything is written, so a page missing one fails early.
-function buttonDrawings() {
-  return Promise.all(BUTTONS.map(async (name) => {
-    const answer = await fetch(`tasti/${name}`);
-    if (!answer.ok) throw new Error(`tasti/${name}: ${answer.status}`);
-    return { name, data: new Uint8Array(await answer.arrayBuffer()) };
-  }));
-}
-
 async function write(root) {
   busy = true;
   stopping = false;
   ready();
   $('stop').hidden = $('progress').hidden = false;
   try {
-    const buttons = await buttonDrawings();
-    const result = await build(root, [...disc, ...update], buttons, (done, total, file) => {
+    const result = await build(root, [...disc, ...update], (done, total, file) => {
       $('progress').value = done / total;
       say('buildState', 'writing', { file, gb: gb(done), total: gb(total) });
     }, () => stopping);

@@ -99,21 +99,6 @@ export async function openUpdate(picked) {
   ];
 }
 
-// The port's own Switch button drawings (tasti/), copied next to the game. No game data.
-export const BUTTONS = [
-  '273461B7350F7F11.ovl',
-  '2F3F5124F8B49A5D.ovl',
-  '4900BA8DAC7313FF.ovl',
-  '54DE3D59A51C3D41.ovl',
-  '78886A75AECF80B0.ovl',
-  '793E2D3C1BAD3F23.ovl',
-  '7FDF6ABEF6340BB0.ovl',
-  '8297ADDA554FABC6.ovl',
-  'CFF63F85EA0D1D73.ovl',
-  'D3AA100382950E52.ovl',
-  'D95E09872C9BEBFB.ovl',
-];
-
 async function folder(root, parts) {
   let dir = root;
   for (const part of parts) dir = await dir.getDirectoryHandle(part, { create: true });
@@ -128,10 +113,10 @@ async function existingSize(dir, name) {
   }
 }
 
-// Writes switch/TDU2-NX2/game and tasti (the button drawings, always replaced). No settings file
-// is written: the program has its own profiles. A file of the game already there with the same
+// Writes switch/TDU2-NX2/game. No settings file is written and no button drawings: the program
+// has its own profiles and carries the drawings. A file of the game already there with the same
 // size is kept, so an interrupted copy resumes.
-export async function build(root, files, buttons, onProgress = () => {}, stop = () => false) {
+export async function build(root, files, onProgress = () => {}, stop = () => false) {
   const total = files.reduce((n, f) => n + f.size, 0);
   let done = 0, kept = 0;
   const port = await folder(root, OUT);
@@ -159,12 +144,6 @@ export async function build(root, files, buttons, onProgress = () => {}, stop = 
       await out.abort().catch(() => {});
       throw error;
     }
-  }
-  const tasti = await folder(port, ['tasti']);
-  for (const { name, data } of buttons) {
-    const out = await (await tasti.getFileHandle(name, { create: true })).createWritable();
-    await out.write(data);
-    await out.close();
   }
   // An args.txt of the player's wins over the built-in profiles: left alone, but told.
   const hasArgs = (await existingSize(port, 'args.txt')) >= 0;
