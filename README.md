@@ -9,6 +9,8 @@
 
 The web builder of [TDU2-NX2](https://github.com/vFxMz/TDU2-NX2).
 
+Hosted on: https://vfxmz.github.io/TDU2-NX2-Web-Builder/
+
 Makes `switch/TDU2-NX2/game` for the Switch 2 port from your own Test Drive Unlimited 2 (Xbox 360): a disc image,
 an extracted disc or a Games on Demand copy, plus title update 2. Everything happens in the browser; nothing is
 uploaded and **no game data is in this folder**. The program (`.nro`, Build 0.3.4 or later,
